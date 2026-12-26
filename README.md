@@ -8,7 +8,7 @@ Standalone bare-metal RISC-V (RV32IMC) System Control Processor (SCP) firmware f
 - **Clock & PLL Control**: Fractional/integer PLL configuration, CPU cluster DVFS, OCN, DMU (DDR4), display controller (DC0/DC1) IRQ-driven pixel clock requests, and SE clock management.
 - **Power & Reset Management**: Core/cluster power-on, power-off, and `CPU_SUSPEND` low-power transitions coordinated with TF-A BL31 PSCI v1.1; SoC cold/warm reset and `SE_WDT0` watchdog recovery.
 - **Thermal Monitoring**: On-die PVT sensor polling and reporting over SCMI.
-- **Boot Layout**: Produces a single `pe2204_scp.bin` image (`0x000000` flash offset) with the boot header at `0xf0` and an empty `[0x1b8, 0x8000)` window preserving the MBR/GPT partition table on SD/eMMC.
+- **Boot Layout**: Produces a single `pe2204_scp.bin` image (`0x000000` flash offset) with the boot header at `0xf0` and a zero-filled `[0x1b8, 0x8000)` reserved window for the MBR/GPT partition table. When flashing an already-partitioned SD/eMMC card, skip `[0x1b8, 0x8000)` rather than overwriting it as one block.
 
 ## Requirements
 
